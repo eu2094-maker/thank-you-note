@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anji sent you a message</title>
+<meta name="claude:search" content="A cute thank-you card from a student named Anji to four professors. It opens on a message-notification screen; tapping it reveals a heartfelt thank-you note with floating hearts. Pastel, playful, like a greeting card or a phone notification.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fdeef4; --card:#ffffff; --ink:#3b2a4a; --soft:#7a6688;
+  --pink:#ff8fb8; --butter:#ffe27a; --btn-ink:#3b2a4a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#241a30;--card:#33264a;--ink:#fbeaf3;--soft:#c5b3d6}
+}
+:root[data-theme="dark"]{--bg:#241a30;--card:#33264a;--ink:#fbeaf3;--soft:#c5b3d6}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Fredoka','Nunito','Trebuchet MS',system-ui,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px 16px;overflow-x:hidden}
+main{width:100%;max-width:520px;position:relative;z-index:2}
+.screen[hidden]{display:none}
+.notif{background:var(--card);border-radius:24px;padding:22px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 0 var(--pink);cursor:pointer;width:100%;border:0;text-align:left;color:var(--ink);font:inherit;animation:pop .6s ease-out both}
+.notif:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.icon{font-size:2.4rem;width:64px;height:64px;border-radius:18px;background:var(--butter);display:grid;place-items:center;flex:none}
+.notif b{display:block;font-size:1.3rem;font-weight:600}
+.notif span{color:var(--soft)}
+.hint{text-align:center;color:var(--soft);margin-top:24px}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.card{background:var(--card);border-radius:24px;padding:28px 24px;box-shadow:0 8px 0 var(--pink);animation:pop .5s ease-out both}
+h1{font-size:clamp(1.7rem,6vw,2.2rem);margin:0 0 14px;font-weight:600;line-height:1.15}
+.card p{line-height:1.6;font-size:1.1rem;margin:0 0 1em}
+.sig{font-weight:600;margin:0!important}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}.notif,.card{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="screen" id="s1">
+    <button class="notif" id="open" type="button">
+      <div class="icon" aria-hidden="true">💌</div>
+      <div><b>Anji sent you a message</b><span>Tap to open</span></div>
+    </button>
+    <p class="hint">just now</p>
+  </section>
+
+  <section class="screen" id="s2" hidden aria-live="polite">
+    <div class="card">
+      <h1>Dear Prof. Mukherjee, Prof. Elodie, Prof. Sam, and Prof. Marie,</h1>
+      <p>Thank you for your help and guidance this semester. You made hard things feel doable, and you were patient every time I needed another explanation.</p>
+      <p>I learned so much from each of you, and I'm really grateful. 💛</p>
+      <p class="sig">With gratitude, Anji 🌸</p>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',function(){
+  document.getElementById('s1').hidden=true;
+  var s2=document.getElementById('s2');s2.hidden=false;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var em=['💛','🌸','💖','✨','🎀','💗'];
+  for(var i=0;i<26;i++){(function(i){setTimeout(function(){
+    var h=document.createElement('span');h.className='heart';
+    h.textContent=em[Math.floor(Math.random()*em.length)];
+    h.style.left=Math.random()*96+'vw';
+    h.style.fontSize=(18+Math.random()*22)+'px';
+    h.style.animationDuration=(4+Math.random()*3)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(){h.remove()},7500);
+  },i*110)})(i)}
+});
+</script>
+</body>
+</html>
